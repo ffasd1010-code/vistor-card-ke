@@ -597,6 +597,7 @@
         { label: 'رقم الطلب', value: n.refNo },
         { label: 'الاسم', value: n.name },
         { label: 'رقم الهاتف', value: n.phone },
+        { label: 'رقم الهوية', value: n.idNumber },
         { label: 'العنوان', value: n.address },
         { label: 'الشقة / رقم الباب', value: n.apartment },
         { label: 'تعليمات خاصة', value: n.deliveryNotes },
@@ -791,6 +792,7 @@
     const num = (v) => (v === undefined || v === null || v === '') ? '' : String(v);
     if (type === 'loan') {
       return [
+        { label: 'رقم الهوية', value: num(d.nationalId) },
         { label: 'مبلغ السلفة', value: num(d.amount) ? Number(d.amount).toLocaleString('en-US') + ' د.ع' : '' },
         { label: 'المدة', value: num(d.durationMonths) ? d.durationMonths + ' شهر' : '' },
       ];

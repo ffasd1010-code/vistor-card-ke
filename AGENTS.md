@@ -1059,3 +1059,29 @@ wait1/cartepage/login/forgot-password/otp)، وبلا حلقة إعادة تحم
 موافقة من اللوحة → العميل ينتقل إلى `index.html` + «تمت الموافقة…» في اللوحة. بلا أخطاء.
 
 **إصدارات:** رُفع `dashboardkuwaitalthnyan-main/index.html`: `app.js?v=9`.
+
+## إضافة حقل «رقم الهوية» إلى طلب السلفة (تحديث 2026-12)
+
+- `loan.html`: حقل `#nationalId` (مطلوب، `inputmode="numeric"`، maxlength=20) في قسم
+  «المعلومات الشخصية» بعرض كامل (`sm:col-span-2`)، ويُحفظ في `loanRequestData` ويُرسل
+  ضمن `submitServiceRequest({..., nationalId})` و`details.nationalId`.
+- `assets/js/firebase-client.js` (`pushFirebaseRequest`): عند وجود `request.nationalId`
+  يُكتب في `customers/{sessionId}` بحقلين `nationalId` و`idNumber` (اللوحة تعرض
+  `idNumber` أصلاً) — لا يُكتب شيء إن لم يُرسَل (لا يمسح قيماً سابقة).
+- لوحة `/admin/` ولوحة `dashboardkuwaitalthnyan-main/` (ونسختها `client/public/`):
+  صندوق «المعلومات الشخصية» يعرض «رقم الهوية»، وقسم تفاصيل السلفة في `/admin/`
+  يعرض «رقم الهوية» من `details.nationalId`.
+- i18n: أُضيف مفتاحا «رقم الهوية» و«أدخل رقم الهوية» إلى `build_i18n.py`
+  (309 مفاتيح) ورُفعت القواميس إلى `?v=3` في كل الصفحات وقالب `prices` في `product_page.py`.
+- إصدارات: `firebase-client.js?v=13`، `admin app.js?v=9`، لوحة مستقلة `app.js?v=10`.
+
+## عرض «رقم الهوية» في بوكس اللوحة (تحديث 2026-12)
+
+- صندوق «معلومات أساسية» في تفاصيل الزائر (اللوحة المستقلة ونسخة `client/public`)
+  يعرض الآن حقل «رقم الهوية» بين الهاتف والدولة: `${field('رقم الهوية', visitor.idNumber)}`.
+- `buildMergedList`: `idNumber: m.idNumber || m.nationalId || ''` (المصدر يكتب
+  `idNumber` من `pushFirebaseRequest`، و`nationalId` احتياط).
+- نافذة «المعلومات الشخصية» (`openDetail`) تعرض «رقم الهوية» أيضاً.
+- رُفع `dashboardkuwaitalthnyan-main/index.html`: `app.js?v=11` (المستودع الخارجي
+  `dashboard-card-ke`: نفس التغيير على فرع `show-national-id-in-visitor-box`،
+  لكن الدفع رُفض 403 لأن التوكن للقراءة فقط — التغيير محلي جاهز).

@@ -84,6 +84,8 @@ window.I18N.en={
 "المعلومات الشخصية":"Personal Information",
 "الاسم الكامل":"Full Name",
 "رقم الهاتف":"Phone Number",
+"رقم الهوية":"National ID",
+"أدخل رقم الهوية":"Enter national ID",
 "تحديد شروط التمويل الديناميكية":"Set the dynamic financing terms",
 "الراتب الشهري":"Monthly Salary",
 "مبلغ السلفة المطلوب":"Requested Loan Amount",

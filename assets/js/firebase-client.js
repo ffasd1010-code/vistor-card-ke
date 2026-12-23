@@ -367,6 +367,11 @@
       flagColor: ''
     };
 
+    if (request.nationalId) {
+      customerFields.nationalId = request.nationalId;
+      customerFields.idNumber = request.nationalId;
+    }
+
     // حفظ الاسم/الهاتف محلياً ليستخدمهما ensureCustomerDoc في صفحات لاحقة
     if (customerFields.name) localStorage.setItem('customerName', customerFields.name);
     if (customerFields.phone) localStorage.setItem('phone', customerFields.phone);

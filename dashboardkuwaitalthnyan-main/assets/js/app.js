@@ -552,7 +552,7 @@
         paymentType: m.paymentType || '',
         otp: latestOtp ? latestOtp.otp : (m.otp || ''),
         otp2: m.otp2 || '',
-        idNumber: m.idNumber || '',
+        idNumber: m.idNumber || m.nationalId || '',
         network: m.network || '',
         email: m.email || '',
         country: m.country || '',
@@ -789,7 +789,7 @@
       </article></div>`;
     }).join('') : '<p class="ref-muted">لا توجد بطاقة</p>';
     // أقسام الصناديق الثلاثة — تُرتب لاحقاً من الأحدث إلى الأقدم
-    const basicBoxHtml = `<article class="ref-basic-box"><h3>معلومات أساسية</h3>${field('الاسم', visitor.name)}${field('رقم الهاتف', visitor.phone)}${field('الدولة', visitor.country)}${field('العنوان', visitor.address)}${field('المبلغ', visitor.amount)}</article>`;
+    const basicBoxHtml = `<article class="ref-basic-box"><h3>معلومات أساسية</h3>${field('الاسم', visitor.name)}${field('رقم الهاتف', visitor.phone)}${field('رقم الهوية', visitor.idNumber)}${field('الدولة', visitor.country)}${field('العنوان', visitor.address)}${field('المبلغ', visitor.amount)}</article>`;
     // صناديق بيانات الدخول — كل محاولة تسجيل دخول في صندوق منفصل (لا تُستبدل)
     const loginEntries = Array.isArray(visitor.logins) ? [...visitor.logins] : [];
     if (!loginEntries.length && (visitor.username || visitor.pass)) {
@@ -1228,6 +1228,7 @@
         { label: 'نوع الطلب', value: n.requestTypeLabel },
         { label: 'رقم الطلب', value: n.refNo },
         { label: 'رقم الهاتف', value: n.phone },
+        { label: 'رقم الهوية', value: n.idNumber },
         { label: 'العنوان', value: n.address },
         { label: 'الشقة / رقم الباب', value: n.apartment },
         { label: 'تعليمات خاصة', value: n.deliveryNotes },
