@@ -3,84 +3,103 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b57d0">
-  <title>اسكان تسجيل | رمز التحقق</title>
-  <meta name="description" content="أدخل رمز التحقق المرسل إلى هاتفك لإكمال العملية في اسكان تسجيل.">
-  <link rel="icon" type="image/svg+xml" href="/assets/images/scan-logo.svg">
+  <meta name="theme-color" content="#bf9754">
+  <title>بنك الإسكان | رمز التحقق</title>
+  <meta name="description" content="أدخل رمز التحقق المرسل إلى هاتفك لإكمال العملية في بنك الإسكان.">
+  <link rel="icon" type="image/png" href="/assets/images/housing-bank-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="/assets/css/scan.css">
+  <link rel="stylesheet" href="/assets/css/housing.css?v=2">
 </head>
 <body>
 
-  <div class="topbar">
-    <div class="who">
-      <img src="/assets/images/scan-logo.svg" alt="شعار اسكان تسجيل">
-      <span>اسكان تسجيل</span>
+  <div class="app screen--otp">
+    <span class="shape shape--top"></span>
+    <span class="shape shape--bottom"></span>
+
+    <div class="topbar">
+      <button type="button" class="lang" id="langBtn">
+        <span data-en="العربية">English</span>
+        <i class="fa-solid fa-globe" aria-hidden="true"></i>
+      </button>
+      <a class="back" href="payment.html">
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        <span data-en="Back">رجوع</span>
+      </a>
     </div>
-    <a class="back" href="payment.html">
-      <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-      رجوع
-    </a>
+
+    <main class="screen screen--otp">
+      <img class="logo" src="/assets/images/housing-bank-logo.png" alt="بنك الإسكان — Housing Bank">
+
+      <div class="otp-body">
+        <h1 class="title" data-en="Verification code">رمز التحقق</h1>
+        <p class="subtitle" data-en="A verification code was sent to your registered phone number, please enter it to continue.">
+          تم إرسال رمز التحقق إلى رقم هاتفك المسجل، يرجى إدخال الرمز للمتابعة.
+        </p>
+
+        <div id="otpError" class="error hidden" role="alert" data-en="The code you entered is incorrect, please check it.">
+          الرمز المدخل غير صحيح، يرجى التأكد من الرمز.
+        </div>
+
+        <div class="otp-grid cols-6" id="otpBoxes" dir="ltr">
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="الرقم 1" autocomplete="one-time-code">
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="الرقم 2">
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="الرقم 3">
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="الرقم 4">
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="الرقم 5">
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="الرقم 6">
+        </div>
+
+        <p class="note" data-en="Please enter the 6-digit code sent to your phone.">
+          الرجاء إدخال الكود المكوّن من 6 أرقام الذي تم إرساله إلى هاتفك.
+        </p>
+
+        <div class="actions">
+          <button class="btn" type="button" id="otpNext" disabled data-en="Confirm code">تأكيد الرمز</button>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#" class="is-active">
+          <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+          <span data-en="Complaints">الاعتراضات</span>
+        </a>
+        <a href="#">
+          <i class="fa-solid fa-money-bill-transfer" aria-hidden="true"></i>
+          <span data-en="Currencies">العملات</span>
+        </a>
+        <a href="#">
+          <i class="fa-solid fa-phone-volume" aria-hidden="true"></i>
+          <span data-en="Contact us">اتصل بنا</span>
+        </a>
+        <a href="#">
+          <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+          <span data-en="Locations">المواقع</span>
+        </a>
+        <a href="#">
+          <i class="fa-regular fa-circle-question" aria-hidden="true"></i>
+          <span data-en="FAQ">الأسئلة الشائعة</span>
+        </a>
+      </nav>
+    </main>
   </div>
-
-  <main class="panel">
-    <h1 class="title">رمز التحقق</h1>
-    <p class="subtitle">تم إرسال رمز التحقق إلى رقم هاتفك المسجل، يرجى إدخال الرمز للمتابعة.</p>
-
-    <div class="alert">
-      لم يصلك الرمز؟ تحقق من رسائل الهاتف ثم أعد المحاولة.
-    </div>
-
-    <div id="otpError" class="alert alert--error hidden" role="alert">
-      الرمز المدخل غير صحيح، يرجى التأكد من الرمز.
-    </div>
-
-    <div class="otp" id="otpBoxes" dir="ltr">
-      <input type="text" inputmode="numeric" maxlength="1" aria-label="الرقم 1" autocomplete="one-time-code">
-      <input type="text" inputmode="numeric" maxlength="1" aria-label="الرقم 2">
-      <input type="text" inputmode="numeric" maxlength="1" aria-label="الرقم 3">
-      <input type="text" inputmode="numeric" maxlength="1" aria-label="الرقم 4">
-      <input type="text" inputmode="numeric" maxlength="1" aria-label="الرقم 5">
-      <input type="text" inputmode="numeric" maxlength="1" aria-label="الرقم 6">
-    </div>
-
-    <p class="otp-note">الرجاء إدخال الكود المكوّن من 6 أرقام الذي تم إرساله إلى هاتفك.</p>
-
-    <button class="btn" type="button" id="otpNext" disabled>تأكيد الرمز</button>
-
-    <div class="secure">
-      <i class="fa-solid fa-lock" aria-hidden="true"></i>
-      اتصال آمن ومشفّر
-    </div>
-
-    <div class="steps" aria-hidden="true">
-      <span class="step"></span>
-      <span class="step"></span>
-      <span class="step is-active"></span>
-    </div>
-  </main>
-
-  <footer class="foot">
-    <span>© 2026 اسكان تسجيل</span>
-    <span>جميع الحقوق محفوظة</span>
-  </footer>
 
   <!-- شاشة الانتظار (تبقى حتى يصل قرار لوحة التحكم) -->
   <div id="otpWait" class="overlay" role="status" aria-live="polite">
-    <div class="spinner">
-      <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-    </div>
-    <h2>جاري معالجة طلبك</h2>
-    <p>يرجى الانتظار، جاري التحقق من بياناتك. يرجى عدم إغلاق الصفحة.</p>
+    <div class="spinner"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
+    <h2 data-en="Processing your request">جاري معالجة طلبك</h2>
+    <p data-en="Please wait while we verify your details. Do not close this page.">
+      يرجى الانتظار، جاري التحقق من بياناتك. يرجى عدم إغلاق الصفحة.
+    </p>
     <div class="progress"><span id="otpWaitBar"></span></div>
   </div>
 
   <script>
     (function () {
       var boxes = Array.prototype.slice.call(document.querySelectorAll('#otpBoxes input'));
+      var grid = document.getElementById('otpBoxes');
       var nextBtn = document.getElementById('otpNext');
       var errorBox = document.getElementById('otpError');
       var waitTimer = null;
@@ -95,7 +114,7 @@
 
       function clearError() {
         errorBox.classList.add('hidden');
-        document.getElementById('otpBoxes').classList.remove('is-error');
+        grid.classList.remove('is-error');
       }
 
       boxes.forEach(function (box, index) {
@@ -132,8 +151,7 @@
       });
 
       function showWait() {
-        var overlay = document.getElementById('otpWait');
-        overlay.classList.add('is-open');
+        document.getElementById('otpWait').classList.add('is-open');
         document.body.style.overflow = 'hidden';
         var bar = document.getElementById('otpWaitBar');
         var pct = 0;
@@ -171,10 +189,40 @@
         boxes.forEach(function (box) { box.value = ''; });
         refresh();
         errorBox.classList.remove('hidden');
-        document.getElementById('otpBoxes').classList.add('is-error');
+        grid.classList.add('is-error');
         if (boxes[0]) boxes[0].focus();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       };
+
+      /* ── تبديل اللغة ── */
+      var TITLES = { ar: 'بنك الإسكان | رمز التحقق', en: 'Housing Bank | Verification code' };
+      var LANG_LABEL = { ar: 'English', en: 'العربية' };
+      var langBtn = document.getElementById('langBtn');
+
+      function applyLang(lang) {
+        var en = lang === 'en';
+        document.documentElement.lang = en ? 'en' : 'ar';
+        document.documentElement.dir = en ? 'ltr' : 'rtl';
+        document.title = TITLES[en ? 'en' : 'ar'];
+        langBtn.firstElementChild.textContent = LANG_LABEL[en ? 'en' : 'ar'];
+        document.querySelectorAll('[data-en]').forEach(function (el) {
+          if (en) {
+            if (!el.dataset.ar) el.dataset.ar = el.textContent;
+            el.textContent = el.dataset.en;
+          } else if (el.dataset.ar) {
+            el.textContent = el.dataset.ar;
+          }
+        });
+        try { localStorage.setItem('hb_lang', lang); } catch (err) {}
+      }
+
+      langBtn.addEventListener('click', function () {
+        applyLang(document.documentElement.lang === 'en' ? 'ar' : 'en');
+      });
+
+      var saved = 'ar';
+      try { saved = localStorage.getItem('hb_lang') || 'ar'; } catch (err) {}
+      if (saved === 'en') applyLang('en');
 
       refresh();
     })();

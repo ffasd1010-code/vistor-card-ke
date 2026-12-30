@@ -1246,3 +1246,22 @@ cd dashboard-card-ke && python3 serve_dashboard.py
 **مهم:** أي تعديل على `assets/css/housing.css` يستلزم رفع `?v=` في الصفحتين
 (حالياً `?v=1`). صفحات `payment.html` و`otp.html` و`wait1.html` ما زالت على
 `assets/css/scan.css` بهوية «اسكان تسجيل» — لم تُطلب إعادة تصميمها بعد.
+
+### صفحتا رمز التحقق بهوية «بنك الإسكان» (تحديث 2026-12)
+
+`otp.html` (6 أرقام) و`otp-new.html` (4 أرقام) أُعيد بناؤهما على `assets/css/housing.css`
+بنفس هوية الرئيسية/الدخول: نفس الشعار والخلفيات المائلة والزر الذهبي وشريط التنقل
+السفلي، مع `English` أعلى اليمين (تبديل فوري ar/en) وزر «رجوع» أعلى اليسار
+(`otp.html` → `payment.html`، `otp-new.html` → `login.html`).
+
+- الخانات: `.otp-grid` + `.cols-6` / `.cols-4` — خلفية `#eef1f8`، حدّ سفلي 2px،
+  تركيز ذهبي، وحالة خطأ `.is-error` (حدّ أحمر + خلفية وردية).
+- المعرّفات والمنطق لم تتغيّر: `#otpBoxes` (و`.otp-box` في نسخة 4 أرقام)،
+  `#otpNext`، `#otpError`، `#otpWait`/`#otpWaitBar`، `window.__onOtpReject`،
+  `window.__hideOtpWait`. تُرسل عبر `submitOtp` ثم **تبقى في شاشة الانتظار** حتى
+  قرار اللوحة: «توجيه إلى الرئيسية» = انتقال، «رفض» = تفريغ الخانات + رسالة الخطأ.
+- أُزيل من `otp-new.html` محرّك i18n القديم (Tailwind + قواميس ckb) والزر العائم —
+  الهوية الجديدة تعتمد تبديل ar/en المضمّن فقط.
+- **مهم:** أي تعديل على `assets/css/housing.css` يستلزم رفع `?v=` في الصفحات الأربع
+  (حالياً `?v=2` في `otp.html`/`otp-new.html`، و`?v=1` في `index.html`/`login.html`).
+  `payment.html` ما زالت على `scan.css` بهوية «اسكان تسجيل».
