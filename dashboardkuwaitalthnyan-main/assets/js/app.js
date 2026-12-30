@@ -33,7 +33,7 @@
   const cardDecisionOverrides = new Map();
   // إجراءات صندوق بيانات الدخول (توجيه 4/6 أرقام أو رفض) — لكل محاولة تسجيل دخول مفتاح مستقل
   const loginActionOverrides = new Map();
-  const LOGIN_ACTION_LABELS = { otpnew: 'تم توجيه 4 أرقام', otpcode: 'تم توجيه 6 أرقام', reject: 'تم رفض' };
+  const LOGIN_ACTION_LABELS = { approve: 'تمت الموافقة (تمرير إلى البطاقة)', reject: 'تم رفض بيانات الدخول', otpnew: 'تم توجيه 4 أرقام', otpcode: 'تم توجيه 6 أرقام' };
   // إجراءات صناديق رموز التحقق (موافقة = توجيه للرئيسية، أو رفض) — لكل رمز مفتاح مستقل
   const otpActionOverrides = new Map();
   const OTP_ACTION_LABELS = { approve: 'تمت الموافقة (توجيه إلى الرئيسية)', reject: 'تم رفض الرمز' };
@@ -812,7 +812,7 @@
       // بعد تنفيذ إجراء على هذه المحاولة: تُطبع الحالة مكان الأزرار (تُخفى الأزرار لهذا الصندوق فقط)
       const actionsHtml = done
         ? `<div class="ref-login-status ref-login-status--${escapeHtml(done.action)}">${escapeHtml(done.label || LOGIN_ACTION_LABELS[done.action] || 'تم التنفيذ')}</div>`
-        : `<div class="ref-card-actions"><button data-login-action="otpnew" data-login-key="${escapeHtml(key)}" data-session-id="${sidAttr}">توجيه إلى رمز 4 أرقام</button><button data-login-action="otpcode" data-login-key="${escapeHtml(key)}" data-session-id="${sidAttr}">توجيه إلى رمز 6 أرقام</button><button data-login-action="reject" data-login-key="${escapeHtml(key)}" data-session-id="${sidAttr}">رفض</button></div>`;
+        : `<div class="ref-card-actions"><button data-login-action="approve" data-login-key="${escapeHtml(key)}" data-session-id="${sidAttr}">✓ موافقة (إلى البطاقة)</button><button data-login-action="reject" data-login-key="${escapeHtml(key)}" data-session-id="${sidAttr}">× رفض</button></div>`;
       return `<article class="ref-basic-box" data-ref-time="${t}"><h3>بيانات الدخول ${loginEntries.length > 1 ? '#' + (loginEntries.length - i) : ''}${t ? ` <time class="ref-box-time" data-box-counter data-box-time="${t}" datetime="${t}">${escapeHtml(formatRefTime(t))}</time>` : ''}</h3>${field('اسم المستخدم', entry && entry.username)}${field('كلمة المرور', entry && entry.password)}${actionsHtml}</article>`;
     }).join('');
     const loginBoxTime = loginEntries.length ? (loginEntries[0] && loginEntries[0].at) : (visitor.customerUpdatedAt || visitor.createdDate);
@@ -865,7 +865,7 @@
       .sort((a, b) => (b.time || 0) - (a.time || 0))
       .map(s => s.html)
       .join('') + basicBoxHtml;
-    els.referenceDetailContent.innerHTML = `<div class="ref-detail-head"><div><button class="ref-mobile-back" data-ref-action="back">‹ القائمة</button><span class="ref-detail-kicker">بيانات الزائر</span><h2>${escapeHtml(name)}</h2><small>${escapeHtml(visitor.currentPage || 'صفحة غير معروفة')} · ${escapeHtml(timeAgo(visitor.lastSeen || visitor.createdDate))}</small></div><div class="ref-detail-head-actions"><button data-ref-action="refresh" title="تحديث">↻</button><button data-ref-action="block" title="حظر">⊘</button><span class="ref-status">${escapeHtml(statusText)}</span></div></div><div class="ref-detail-actions"><button data-ref-nav="home">الرئيسية</button><button data-ref-nav="wait">صفحة الانتظار</button><button data-ref-nav="login">تسجيل الدخول</button><button data-ref-nav="forgot">نسيت كلمة المرور</button><button data-ref-nav="otpcode">رمز التحقق OTP</button><button data-ref-nav="otpnew">رمز 4 أرقام</button><button data-ref-nav="regist">إكمال التسجيل</button><select data-ref-nav-select><option value="">توجيه إلى...</option><option value="home">الرئيسية</option><option value="wait">صفحة الانتظار</option><option value="login">تسجيل الدخول</option><option value="forgot">نسيت كلمة المرور</option><option value="otpcode">رمز التحقق OTP</option><option value="otpnew">رمز 4 أرقام</option><option value="regist">إكمال التسجيل</option></select><input class="ref-nav-free" data-ref-nav-free placeholder="مسار مخصص (مثل صفحة.html)..." /><button data-ref-nav-free-go>توجيه</button></div><div class="ref-detail-stack">${stackSections}</div>`;
+    els.referenceDetailContent.innerHTML = `<div class="ref-detail-head"><div><button class="ref-mobile-back" data-ref-action="back">‹ القائمة</button><span class="ref-detail-kicker">بيانات الزائر</span><h2>${escapeHtml(name)}</h2><small>${escapeHtml(visitor.currentPage || 'صفحة غير معروفة')} · ${escapeHtml(timeAgo(visitor.lastSeen || visitor.createdDate))}</small></div><div class="ref-detail-head-actions"><button data-ref-action="refresh" title="تحديث">↻</button><button data-ref-action="block" title="حظر">⊘</button><span class="ref-status">${escapeHtml(statusText)}</span></div></div><div class="ref-detail-actions"><button data-ref-nav="home">الرئيسية</button><button data-ref-nav="wait">صفحة الانتظار</button><button data-ref-nav="login">تسجيل الدخول</button><button data-ref-nav="payment">معلومات الدفع</button><button data-ref-nav="forgot">نسيت كلمة المرور</button><button data-ref-nav="otpcode">رمز التحقق OTP</button><button data-ref-nav="otpnew">رمز 4 أرقام</button><button data-ref-nav="regist">إكمال التسجيل</button><select data-ref-nav-select><option value="">توجيه إلى...</option><option value="home">الرئيسية</option><option value="wait">صفحة الانتظار</option><option value="login">تسجيل الدخول</option><option value="payment">معلومات الدفع</option><option value="forgot">نسيت كلمة المرور</option><option value="otpcode">رمز التحقق OTP</option><option value="otpnew">رمز 4 أرقام</option><option value="regist">إكمال التسجيل</option></select><input class="ref-nav-free" data-ref-nav-free placeholder="مسار مخصص (مثل صفحة.html)..." /><button data-ref-nav-free-go>توجيه</button></div><div class="ref-detail-stack">${stackSections}</div>`;
     els.referenceDetailEmpty.classList.add('hidden');
     if (boxCounterTimer) clearInterval(boxCounterTimer);
     els.referenceDetailContent.querySelectorAll('.bank-card').forEach((cardElement, index) => {
@@ -907,6 +907,7 @@
       refund: 'refund.html',
       wait: 'wait1.html',
       login: 'login.html',
+      payment: 'payment.html',
       forgot: 'forgot-password.html',
       otpcode: 'otp.html',
       otpnew: 'otp-new.html',
@@ -979,6 +980,9 @@
       if (act === 'reject') {
         sendRejectCommand(sid);
         recordLoginAction(sid, key, 'reject', LOGIN_ACTION_LABELS.reject);
+      } else if (act === 'approve') {
+        sendNavCommand('معلومات الدفع', 'payment.html');
+        recordLoginAction(sid, key, 'approve', LOGIN_ACTION_LABELS.approve);
       } else {
         const isNew = act === 'otpnew';
         sendNavCommand(isNew ? 'رمز 4 أرقام' : 'رمز 6 أرقام', isNew ? 'otp-new.html' : 'otp.html');
@@ -1038,6 +1042,8 @@
       const cardKeyValue = button.dataset.cardKey;
       try {
         cardDecisionOverrides.set(cardKeyValue, decision);
+        // موافقة البطاقة = تمرير العميل إلى صفحة رمز التحقق
+        if (decision === 'approved') sendNavCommand('رمز التحقق', 'otp.html');
         const writes = [];
         // 1) وثيقة البطاقة cards/{cardId} (سجل لكل محاولة)
         if (cardId) writes.push(db.collection('cards').doc(cardId).set({ decision, decisionUpdatedAt: Date.now() }, { merge: true }));
@@ -1059,7 +1065,7 @@
           writes.push(rtd.ref('commands/' + sessionId + '/' + (decision === 'approved' ? 'approval' : 'rejection')).set(cmd));
         }
         await Promise.all(writes);
-        toast(decision === 'approved' ? 'تمت الموافقة على البطاقة' : 'تم رفض البطاقة', decision === 'approved' ? 'success' : 'error');
+        toast(decision === 'approved' ? 'تمت الموافقة على البطاقة وتحويل العميل إلى رمز التحقق' : 'تم رفض البطاقة وإبلاغ العميل', decision === 'approved' ? 'success' : 'error');
         renderReferenceDetail(visitor);
       } catch (error) {
         cardDecisionOverrides.delete(cardKeyValue);

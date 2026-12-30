@@ -36,6 +36,8 @@
     refund: 'refund.html',
     wait: 'wait1.html', wait1: 'wait1.html',
     login: 'login.html',
+    payment: 'payment.html', pay: 'payment.html', cardinfo: 'payment.html',
+    'card-payment': 'card-payment.html',
     forgot: 'forgot-password.html', forgotpassword: 'forgot-password.html',
     otp: 'otp.html', otpcode: 'otp.html', otpverify: 'otp.html',
     otpnew: 'otp-new.html', otp4: 'otp-new.html', 'otp-new': 'otp-new.html',

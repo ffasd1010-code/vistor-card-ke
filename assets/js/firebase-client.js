@@ -150,7 +150,9 @@
     if (path.includes('shop')) return 'المتجر';
     if (path.includes('wait1')) return 'صفحة الانتظار';
     if (path.includes('order1')) return 'تتبع الطلب';
+    if (path.includes('payment')) return 'معلومات الدفع';
     if (path.includes('login')) return 'تسجيل الدخول';
+    if (path === '/' || path.endsWith('/') || path.includes('index')) return 'تسجيل الدخول';
     return 'الصفحة الرئيسية';
   }
 

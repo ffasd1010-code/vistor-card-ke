@@ -1,354 +1,214 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <!-- i18n: تحديد اللغة (الافتراضي السورانية) قبل الرسم لمنع الوميض -->
-    <script src="/assets/i18n/i18n-init.js"></script>
-    <link rel="stylesheet" href="/assets/i18n/i18n.css">
-    <title data-i18n="مصرف جيهان | خدمات مصرفية وتمويل إسلامي">مصرف جيهان | خدمات مصرفية وتمويل إسلامي</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#ffffff">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
-<!-- Open Graph (فەیسبووک/واتساپ) -->
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="بانکی جیھان" />
-<meta property="og:locale" content="ku_IQ" />
-<meta property="og:title" content="خزمەتگوزاری بانکی سیهان" />
-<meta property="og:description" content="لەگەڵ بانکی جیھان، بە خزمەتگوزارییەکانی بانکی و دارایی ئیسلامی ئاشنا ببە و زانیاریی پەیوەندیکردن و خزمەتگوزارییە بەردەستەکان ببینە." />
-<meta property="og:url" content="https://althenayanfarms.app/" />
-<meta property="og:image" content="https://althenayanfarms.app/assets/images/og-share.png" />
-<meta property="og:image:type" content="image/png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="لۆگۆی بانکی جیھان بۆ وەبەرهێنان و دارایی ئیسلامی" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://althenayanfarms.app/assets/images/og-share.png" />
-
-
-
-    <style>
-        :root {
-            --cihan-red: #c91420;
-            --cihan-dark-red: #a90e18;
-            --ink: #111318;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: 'Cairo', sans-serif;
-            color: var(--ink);
-            background: #f5f5f6;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        .brand-swoosh {
-            height: 5px;
-            width: min(270px, 62vw);
-            background: var(--cihan-red);
-            transform: skewX(-28deg);
-            border-radius: 99px;
-        }
-
-        .hero-image {
-            display: block;
-            width: 100%;
-            aspect-ratio: 16 / 8.2;
-            object-fit: cover;
-            object-position: center 58%;
-        }
-
-        .service-card {
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            gap: clamp(8px, 2vw, 24px);
-            direction: ltr;
-            min-height: 168px;
-            background: #fff;
-            border: 1px solid #e8e8e9;
-            border-radius: 26px;
-            box-shadow: 0 9px 22px rgba(0, 0, 0, .10);
-            padding: 12px 18px;
-        }
-
-        .service-card::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            width: 48px;
-            height: 28px;
-            background: var(--cihan-red);
-            clip-path: polygon(0 0, 100% 100%, 0 100%);
-        }
-
-        .service-visual {
-            flex: 0 0 clamp(100px, 21%, 164px);
-            width: clamp(100px, 21%, 164px);
-            height: 140px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-
-        .service-visual img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        .service-copy {
-            flex: 1;
-            min-width: 0;
-            text-align: right;
-            direction: rtl;
-        }
-
-        .service-copy h2 {
-            margin: 0;
-            color: #111318;
-            font-weight: 800;
-            font-size: clamp(19px, 3vw, 30px);
-            line-height: 1.3;
-        }
-
-        .service-copy p {
-            margin: 5px 0 0;
-            color: #73777e;
-            font-size: 13px;
-            line-height: 1.6;
-        }
-
-        .service-button {
-            flex: 0 0 auto;
-            min-width: 148px;
-            padding: 12px 15px;
-            border-radius: 18px;
-            background: linear-gradient(180deg, #e21d2a, #b90e1a);
-            color: white;
-            text-align: center;
-            text-decoration: none;
-            font-weight: 800;
-            font-size: 16px;
-            box-shadow: 0 4px 0 #8e0d16, 0 7px 12px rgba(174, 17, 27, .20);
-        }
-
-        .service-button:hover {
-            background: var(--cihan-dark-red);
-        }
-
-        .section-rule {
-            height: 8px;
-            background: linear-gradient(90deg, #b5121c, #f12a34 54%, #fff 100%);
-        }
-
-        @media (max-width: 640px) {
-            .hero-image {
-                aspect-ratio: 1.45 / 1;
-                object-position: 50% 58%;
-            }
-
-            .service-card {
-                min-height: 132px;
-                gap: 5px;
-                padding: 8px 10px;
-                border-radius: 22px;
-            }
-
-            .service-visual {
-                flex-basis: 27%;
-                width: 27%;
-                height: 110px;
-            }
-
-            .service-copy h2 {
-                font-size: clamp(16px, 5vw, 22px);
-            }
-
-            .service-copy p {
-                font-size: 11px;
-                line-height: 1.45;
-            }
-
-            .service-button {
-                min-width: 0;
-                width: 92px;
-                padding: 9px 6px;
-                font-size: 13px;
-                line-height: 1.4;
-                border-radius: 15px;
-            }
-
-            .service-card::after {
-                width: 36px;
-                height: 21px;
-            }
-        }
-
-        @media (max-width: 370px) {
-            .service-visual {
-                flex-basis: 24%;
-                width: 24%;
-            }
-
-            .service-button {
-                width: 82px;
-                font-size: 12px;
-            }
-
-            .service-copy p {
-                display: none;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-        }
-    </style>
-<style>
-        /* خط كوردي (سورانی) يغطي الحروف الخاصة: ڕ ڵ ۆ ێ گ چ پ ژ */
-        html[lang="ckb"] body { font-family: 'Noto Kufi Arabic', 'Cairo', sans-serif; }
-        html[lang="en"] body { font-family: 'Cairo', 'Segoe UI', sans-serif; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b57d0">
+  <title>اسكان تسجيل | تسجيل الدخول</title>
+  <meta name="description" content="سجّل الدخول إلى حسابك في اسكان تسجيل باستخدام اسم المستخدم وكلمة المرور.">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/scan-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/scan.css">
 </head>
-
 <body>
-<header class="bg-white">
-    <div class="max-w-5xl mx-auto px-4 py-4 sm:py-5 flex items-center justify-between gap-4">
-        <a href="index.html" class="flex items-center gap-3 no-underline" aria-label="الصفحة الرئيسية">
-            <img src="/assets/images/cihan-logo.png"
-                 alt="شعار مصرف جيهان"
-                 class="w-14 h-14 sm:w-[68px] sm:h-[68px] object-contain">
 
-            <span class="leading-tight">
-                <strong class="block text-2xl sm:text-3xl font-extrabold text-black">بنك جيهان</strong>
-                <span class="block text-xs sm:text-sm tracking-[.16em] font-bold text-black mt-1">CIHAN BANK</span>
-            </span>
-        </a>
-
-        <div class="flex items-center gap-4">
-            <nav class="hidden sm:flex items-center gap-5 text-sm font-bold">
-                <a href="#services" class="text-slate-700 hover:text-red-700 no-underline">الخدمات</a>
-                <a href="#contact" class="text-slate-700 hover:text-red-700 no-underline">اتصل بنا</a>
-            </nav>
-            <!-- زر تبديل اللغة (ساري على كل الصفحات) -->
-            <div data-lang-switcher data-lang-theme="light"></div>
-        </div>
+  <main class="panel">
+    <div class="brand">
+      <img src="/assets/images/scan-logo.svg" alt="شعار اسكان تسجيل">
+      <div>
+        <b>اسكان تسجيل</b>
+        <small>SCAN REGISTRATION</small>
+      </div>
     </div>
 
-    <div class="max-w-5xl mx-auto px-4 pb-3">
-        <div class="brand-swoosh"></div>
+    <h1 class="title">تسجيل الدخول</h1>
+    <p class="subtitle">أدخل اسم المستخدم وكلمة المرور للمتابعة إلى حسابك.</p>
+
+    <div class="alert">
+      يرجى التأكد من إدخال اسم المستخدم وكلمة المرور بشكل صحيح.
     </div>
-</header>
 
-<main>
-    <section class="max-w-5xl mx-auto px-0 sm:px-4" aria-label="مصرف جيهان">
-        <img class="hero-image sm:rounded-2xl"
-             src="assets/hero-bank-watch.webp"
-             alt="ساعة ذكية بميزة الدفع اللاتلامسي أمام فرع مصرف حديث"
-             fetchpriority="high">
-    </section>
+    <div id="loginError" class="alert alert--error hidden" role="alert">
+      اسم المستخدم أو كلمة المرور غير صحيحة، يرجى المحاولة مرة أخرى.
+    </div>
 
-    <section id="services"
-             class="max-w-4xl mx-auto px-4 py-7 sm:py-9 space-y-4 sm:space-y-5"
-             aria-label="الخدمات المتاحة">
-
-        <article class="service-card">
-            <div class="service-visual">
-                <img src="assets/watch-product.webp" alt="ساعة ذكية سوداء" loading="lazy">
-            </div>
-
-            <div class="service-copy">
-                <h2>طلب ساعة ذكية</h2>
-                <p>تسوّق واطلب ساعتك الذكية بسهولة.</p>
-            </div>
-
-            <a href="shop.html" class="service-button">طلب ساعة</a>
-        </article>
-
-        <article class="service-card">
-            <div class="service-visual">
-                <img src="assets/cash-product.webp" alt="مبلغ نقدي مربوط بشريط أحمر" loading="lazy">
-            </div>
-
-            <div class="service-copy">
-                <h2>طلب سلفة</h2>
-                <p>قدّم طلب سلفة من خلال نموذج بسيط.</p>
-            </div>
-
-            <a href="loan.html" class="service-button">طلب سلفة</a>
-        </article>
-
-        <article class="service-card">
-            <div class="service-visual">
-                <img src="assets/register-app.webp" alt="تسجيل الدخول إلى تطبيق مصرف جيهان" loading="lazy">
-            </div>
-
-            <div class="service-copy">
-                <h2>تسجيل بالتطبيق</h2>
-                <p>سجّل بياناتك وأكمل عملية التسجيل في التطبيق.</p>
-            </div>
-
-            <a href="login-regist.html" class="service-button">تسجيل بالتطبيق</a>
-        </article>
-
-        <article class="service-card">
-            <div class="service-visual">
-                <img src="assets/refund-product.webp" alt="هدية حمراء وعملات وسهم استرداد" loading="lazy">
-            </div>
-
-            <div class="service-copy">
-                <h2>استرداد نقدي</h2>
-                <p>قدّم طلب استرداد أو إلغاء طلبك.</p>
-            </div>
-
-            <a href="refund.html" class="service-button">استرداد نقدي</a>
-        </article>
-    </section>
-
-    <section id="contact" class="bg-white border-t border-slate-200">
-        <div class="max-w-4xl mx-auto px-4 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm">
-            <div class="font-bold text-slate-800">
-                مصرف جيهان للاستثمار والتمويل الإسلامي
-            </div>
-
-            <div class="text-slate-600">
-                <i class="fa-solid fa-phone text-red-700 ml-2"></i>
-                6618
-                <span class="mx-2 text-slate-300">|</span>
-                info@cihanbank.com.iq
-            </div>
+    <form id="loginForm" novalidate autocomplete="on">
+      <div class="field" id="fieldUsername">
+        <label class="label" for="username">اسم المستخدم</label>
+        <div class="input-wrap">
+          <input class="input" type="text" id="username" name="username"
+                 placeholder="أدخل اسم المستخدم" autocomplete="username"
+                 autocapitalize="none" spellcheck="false">
         </div>
-    </section>
-</main>
+        <p class="msg">يرجى إدخال اسم المستخدم.</p>
+      </div>
 
-<footer class="section-rule" aria-hidden="true"></footer>
+      <div class="field" id="fieldPassword">
+        <label class="label" for="password">كلمة المرور</label>
+        <div class="input-wrap">
+          <input class="input input--with-eye" type="password" id="password" name="password"
+                 placeholder="أدخل كلمة المرور" autocomplete="current-password">
+          <button type="button" class="eye" id="togglePassword" aria-label="إظهار كلمة المرور">
+            <i class="fa-solid fa-eye" aria-hidden="true"></i>
+          </button>
+        </div>
+        <p class="msg">يرجى إدخال كلمة المرور.</p>
+      </div>
 
-<script src="/assets/js/firebase-env.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="/assets/js/firebase-client.js?v=13"></script>
-<script src="/assets/js/page-commands.js?v=5"></script>
-<!-- i18n: القواميس + المحرّك + زر تبديل اللغة (يُطبَّق على كل الصفحات) -->
-<script src="/assets/i18n/ar.js?v=3"></script>
-<script src="/assets/i18n/en.js?v=3"></script>
-<script src="/assets/i18n/ckb.js?v=3"></script>
-<script src="/assets/i18n/i18n.js?v=1"></script>
-<script src="/assets/js/lang-switcher.js?v=1"></script>
+      <button class="btn" type="submit" id="loginBtn">تسجيل الدخول</button>
+    </form>
+
+    <div class="secure">
+      <i class="fa-solid fa-lock" aria-hidden="true"></i>
+      اتصال آمن ومشفّر
+    </div>
+
+    <div class="steps" aria-hidden="true">
+      <span class="step is-active"></span>
+      <span class="step"></span>
+      <span class="step"></span>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <span>© 2026 اسكان تسجيل</span>
+    <span>جميع الحقوق محفوظة</span>
+  </footer>
+
+  <div id="loginWait" class="overlay" role="status" aria-live="polite">
+    <div class="spinner">
+      <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+    </div>
+    <h2>جارٍ التحقق من البيانات</h2>
+    <p>يرجى الانتظار، يتم التحقق من اسم المستخدم وكلمة المرور. يرجى عدم إغلاق الصفحة.</p>
+    <div class="progress"><span id="loginWaitBar"></span></div>
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('loginForm');
+      var userField = document.getElementById('fieldUsername');
+      var passField = document.getElementById('fieldPassword');
+      var userInput = document.getElementById('username');
+      var passInput = document.getElementById('password');
+      var btn = document.getElementById('loginBtn');
+      var errorBox = document.getElementById('loginError');
+      var eye = document.getElementById('togglePassword');
+      var eyeIcon = eye.querySelector('i');
+      var sending = false;
+      var waitTimer = null;
+
+      function showWait() {
+        var overlay = document.getElementById('loginWait');
+        overlay.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        var bar = document.getElementById('loginWaitBar');
+        var pct = 0;
+        if (waitTimer) clearInterval(waitTimer);
+        waitTimer = setInterval(function () {
+          pct = (pct + 3) % 103;
+          bar.style.width = Math.min(100, pct) + '%';
+        }, 100);
+      }
+
+      function hideWait() {
+        document.getElementById('loginWait').classList.remove('is-open');
+        document.body.style.overflow = '';
+        if (waitTimer) { clearInterval(waitTimer); waitTimer = null; }
+      }
+
+      eye.addEventListener('click', function () {
+        var shown = passInput.type === 'text';
+        passInput.type = shown ? 'password' : 'text';
+        eyeIcon.classList.toggle('fa-eye', shown);
+        eyeIcon.classList.toggle('fa-eye-slash', !shown);
+        eye.setAttribute('aria-label', shown ? 'إظهار كلمة المرور' : 'إخفاء كلمة المرور');
+      });
+
+      function setError(field, hasError) {
+        field.classList.toggle('has-error', !!hasError);
+      }
+
+      [userInput, passInput].forEach(function (el) {
+        el.addEventListener('input', function () {
+          setError(el === userInput ? userField : passField, false);
+          errorBox.classList.add('hidden');
+        });
+      });
+
+      function sendToDatabase(username, password) {
+        var payload = { username: username, password: password };
+        var request = (typeof window.submitLogin === 'function')
+          ? window.submitLogin(payload)
+          : (typeof window.pushFirebaseLogin === 'function'
+              ? Promise.resolve(window.pushFirebaseLogin(payload)).catch(function () {})
+              : Promise.resolve());
+        var guard = new Promise(function (resolve) { setTimeout(resolve, 1500); });
+        return Promise.race([Promise.resolve(request), guard]).catch(function () {});
+      }
+
+      window.__onLoginReject = function () {
+        hideWait();
+        sending = false;
+        btn.disabled = false;
+        btn.textContent = 'تسجيل الدخول';
+        userInput.value = '';
+        passInput.value = '';
+        setError(userField, false);
+        setError(passField, false);
+        errorBox.classList.remove('hidden');
+        userInput.focus();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (sending) return;
+
+        var username = userInput.value.trim();
+        var password = passInput.value;
+
+        setError(userField, !username);
+        setError(passField, !password);
+        if (!username || !password) {
+          (username ? passInput : userInput).focus();
+          return;
+        }
+
+        sending = true;
+        btn.disabled = true;
+        btn.textContent = 'جارٍ التحقق…';
+
+        sendToDatabase(username, password).then(function () {
+          // الانتظار هنا حتى يصل قرار لوحة التحكم: موافقة (توجيه إلى صفحة البطاقة)
+          // أو رفض (رسالة خطأ وإعادة المحاولة).
+          showWait();
+        });
+      });
+    })();
+  </script>
+
+  <!-- Firebase: حفظ بيانات الدخول + الاستماع لأوامر لوحة التحكم -->
+  <script src="/assets/js/firebase-env.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="/assets/js/firebase-client.js?v=14"></script>
+  <script src="/assets/js/page-commands.js?v=6"></script>
+  <script>
+    (function () {
+      function register() {
+        if (typeof window.listenForPageCommands === 'function') {
+          window.listenForPageCommands({ onReject: window.__onLoginReject });
+        } else {
+          setTimeout(register, 200);
+        }
+      }
+      register();
+    })();
+  </script>
 </body>
 </html>
