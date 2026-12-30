@@ -24,3 +24,6 @@ assets/js/firebase-env.js
 
 # حِزَم التوزيع/النسخ الاحتياطية (تُبنى عند الطلب، لا تُرفع)
 *.zip
+
+# لوحة التحكم (مستودع منفصل: dashboard-card-ke)
+dashboard-card-ke/

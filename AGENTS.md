@@ -1172,3 +1172,40 @@ wait1/cartepage/login/forgot-password/otp)، وبلا حلقة إعادة تحم
 بلا كتابة الأمر. عند الاختبار آلياً: خُذ حالة الصفحة ثم انقر فوراً. الأمر المكتوب
 يُستهلك ويُحذف من `commands/{sid}/redirect` — لمعاينة ما تبقّى في RTDB استخدم REST
 مع توكن حساب اللوحة (`firebase_config.firebase_env()`).
+
+## لوحة التحكم الصحيحة = مستودع `dashboard-card-ke` (تحديث 2026-12)
+
+**تصحيح مهم:** النسخة القديمة `dashboardkuwaitalthnyan-main/` (المفكوكة من الـzip داخل
+هذا المستودع) **حُذفت**. لوحة التحكم الرسمية هي مستودع مستقل:
+`https://github.com/ffasd1010-code/dashboard-card-ke` (مشروع dashdash-kuwait)،
+مستنسخة محلياً في `dashboard-card-ke/` (مستثناة من Git عبر `.gitignore`).
+
+**التشغيل (المنفذ 12000):**
+```bash
+cd dashboard-card-ke && python3 serve_dashboard.py
+```
+`serve_dashboard.py` يقرأ إعدادات Firebase من `../firebase_config.py` (أي `.env` نفسه)
+ويحقن `window.__FIREBASE_CONFIG__` قبل `</head>`.
+
+**إصلاح جوهري — `index.html` كان نسخة قديمة ناقصة:**
+كان `index.html` (الجذر) ناقصاً عناصر موجودة في `client/index.html`
+(`#tab-notifications`، `#tab-products`، `#btn-export-all-pdf`، `#products-back`،
+أزرار التصدير)، بينما `app.js` يربط مستمعات عليها بلا حماية → استثناء
+`Cannot read properties of null (reading 'addEventListener')` يوقف تهيئة اللوحة كلها،
+فلا تُفتح نافذة بيانات الزائر ولا تعمل أزرار الموافقة/الرفض/التوجيه.
+**الحل:** نُسخ `client/index.html` فوق `index.html` (مع إبقاء `app.js?v=10`).
+القاعدة: الملفان يجب أن يبقيا متطابقين.
+
+**تكييف اللوحة مع موقع «اسكان تسجيل»:**
+- الهوية: `<title>لوحة تحكم اسكان تسجيل</title>` + `scan-logo.svg` + «اسكان تسجيل».
+- `NAV_PAGE_MAP` + أزرار/قائمة التوجيه: أُضيفت `payment: 'payment.html'` («معلومات الدفع»).
+- صندوق «بيانات الدخول»: زرّا **«✓ موافقة (إلى البطاقة)»** (`data-login-action="approve"`
+  → `payment.html`) و**«× رفض»**؛ الحالة تُحفظ في `customers/{sid}.loginActions.{key}`
+  فتبقى بعد التحديث وتُخفى الأزرار لهذا الصندوق فقط.
+- موافقة البطاقة (`data-card-action="approve"`) ترسل أيضاً
+  `sendNavCommand('رمز التحقق','otp.html')` → ينتقل العميل تلقائياً لصفحة OTP.
+- صندوق الرمز: موافقة (→ `index.html`) أو رفض (رسالة خطأ في صفحة OTP).
+
+**تحقّق آلي (Playwright):** دخول ← موافقة ← `payment.html` ← بطاقة ← موافقة ←
+`otp.html` ← رفض الرمز (رسالة + إخفاء الانتظار) ← رفض الدخول (رسالة + تفريغ الحقول)،
+بلا أخطاء JS.
