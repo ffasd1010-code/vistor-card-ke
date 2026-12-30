@@ -1368,9 +1368,11 @@ cd dashboard-card-ke && python3 serve_dashboard.py
 
 **التنفيذ:**
 - `assets/css/housing.css`: `.btn { position: relative }` + `.btn.is-loading
-  { pointer-events: none }` + `.btn-loader` (طبقة `inset:0` بخلفية بيضاء شفافة
-  `rgba(255,255,255,.74)` + `backdrop-filter: blur(2px)`) ودائرة دوّارة عبر
-  `.btn-loader::after` (30px، `border-top-color:#1f4e8c`، `animation: spin`).
+  { pointer-events: none }` + `.btn-loader` (طبقة `inset:0` بخلفية **شفافة تماماً**)
+  ودائرة **رمادية** دوّارة عبر `.btn-loader::after` (36px، إطار 4px،
+  `border-top-color:#43474d`، `animation: spin`). يُخفَّف نص الزر أثناء التحميل
+  (`.btn.is-loading { color: rgba(255,255,255,.22) }` و`--ghost` بلون ذهبي باهت)
+  فتظهر الدائرة بوضوح دون أن تحجبها الكتابة.
 - `index.html`: دالة `startButtonLoad(el)` تُضيف `is-loading` و`<span class="btn-loader">`
   ثم `window.location.href = el.dataset.next || 'login.html'` بعد `LOADER_MS = 2000`.
   تُربَط بكل `.actions .btn` (تسجيل الدخول · الهوية الرقمية · كويك · التسجيل ·
@@ -1380,4 +1382,5 @@ cd dashboard-card-ke && python3 serve_dashboard.py
 - أُزيلت دالة `toast` غير المستخدمة (كانت خاصة بزر «كويك»)، وأُضيف حارس في `applyLang`
   حتى لا يمسح تبديل اللغة دائرة التحميل أثناء الانتقال.
 - **تحقّق (Playwright، جوال 430px وحاسوب 1280px):** الأزرار الخمسة تُظهر الدائرة ثم
-  تنتقل إلى `login.html` بلا أخطاء JS.
+  تنتقل إلى `login.html` بلا أخطاء JS. الدائرة رمادية على خلفية شفافة (بلا طبقة بيضاء).
+- **مهم:** عند تعديل `housing.css` ارفع `?v=` في كل الصفحات (رُفع إلى `4`).
