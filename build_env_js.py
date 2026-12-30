@@ -30,6 +30,34 @@ import firebase_config  # noqa: E402
 OUT = os.path.join(ROOT, 'assets', 'js', 'firebase-env.js')
 
 
+PLACEHOLDER_SITE_URL = 'https://althenayanfarms.app'
+OG_IMAGE = '/assets/images/og-share.png'
+
+
+def rewrite_site_url():
+    """على الاستضافة الثابتة: يكتب النطاق الفعلي (SITE_URL) مكان النطاق الافتراضي
+    في وسوم المشاركة (og:image/canonical/og:url) داخل كل صفحات HTML، فلا تحتاج
+    تعديلاً يدوياً عند تغيير اسم الرابط. بدون SITE_URL لا يُغيَّر شيء."""
+    site = firebase_config.site_url(default='')
+    if not site or site.rstrip('/') == PLACEHOLDER_SITE_URL:
+        return 0
+    site = site.rstrip('/')
+    changed = 0
+    for name in sorted(os.listdir(ROOT)):
+        if not name.endswith('.html'):
+            continue
+        path = os.path.join(ROOT, name)
+        with open(path, encoding='utf-8') as f:
+            text = f.read()
+        if PLACEHOLDER_SITE_URL not in text:
+            continue
+        with open(path, 'w', encoding='utf-8') as f:
+            f.write(text.replace(PLACEHOLDER_SITE_URL, site))
+        changed += 1
+    print('حُدّث نطاق المشاركة في %d صفحة -> %s' % (changed, site))
+    return 0
+
+
 def build():
     # client_env يتضمن بيانات حساب اللوحة لأن موقع العملاء يحتاجها للمصادقة
     # التلقائية مع Firestore (تسجيل الدخول المجهول معطّل في هذا المشروع).
@@ -42,6 +70,7 @@ def build():
     if not cfg.get('apiKey'):
         print('تحذير: FIREBASE_API_KEY فارغ — اضبط متغيّرات البيئة قبل النشر.')
     print('كُتب %s' % os.path.relpath(OUT, ROOT))
+    rewrite_site_url()
     return 0
 
 

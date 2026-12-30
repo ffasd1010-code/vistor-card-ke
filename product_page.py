@@ -716,9 +716,9 @@ a {{ text-decoration: none; color: inherit; }}
 <footer class="footer">{site_name} — أسعار طازجة يومياً في الكويت 🇰🇼<br>
 <a href="/" style="color:#ed2e33">الرئيسية</a> · <a href="/terms.html" style="color:#ed2e33">الشروط والأحكام</a> · <a href="/privacy.html" style="color:#ed2e33">سياسة الخصوصية</a></footer>
 <!-- i18n: القواميس + المحرّك + زر تبديل اللغة -->
-<script src="/assets/i18n/ar.js?v=3"></script>
-<script src="/assets/i18n/en.js?v=3"></script>
-<script src="/assets/i18n/ckb.js?v=3"></script>
+<script src="/assets/i18n/ar.js?v=4"></script>
+<script src="/assets/i18n/en.js?v=4"></script>
+<script src="/assets/i18n/ckb.js?v=4"></script>
 <script src="/assets/i18n/i18n.js?v=1"></script>
 <script src="/assets/js/lang-switcher.js?v=1"></script>
 </body>
