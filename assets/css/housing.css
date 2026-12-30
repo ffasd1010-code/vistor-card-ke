@@ -492,3 +492,34 @@ html[dir="ltr"] .error { text-align: left; }
   .nav { padding: 8px 8px 14px; }
   .nav a i { font-size: 20px; }
 }
+
+/* ── دائرة تحميل شفافة فوق الزر المنقور (الصفحة الرئيسية) ── */
+.btn { position: relative; }
+.btn.is-loading { pointer-events: none; }
+
+.btn-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, .74);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  animation: btn-loader-in .18s ease-out;
+}
+
+.btn-loader::after {
+  content: "";
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 3px solid rgba(31, 78, 140, .18);
+  border-top-color: #1f4e8c;
+  animation: spin .7s linear infinite;
+}
+
+.btn--ghost .btn-loader { background: rgba(255, 255, 255, .9); }
+
+@keyframes btn-loader-in { from { opacity: 0; } to { opacity: 1; } }

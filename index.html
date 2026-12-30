@@ -101,22 +101,32 @@
   <script>
     (function () {
       var langBtn = document.getElementById('langBtn');
-      var toastEl = document.getElementById('toast');
-      var toastTimer = null;
+      // أي زر في الصفحة الرئيسية: دائرة تحميل شفافة فوق الزر ثم الانتقال إلى صفحة اسم المستخدم.
+      // لتغيير وجهة زر معيّن أضف data-next="اسم-الصفحة.html" إلى الوسم.
+      var DEFAULT_NEXT = 'login.html';
+      var LOADER_MS = 2000;
 
-      function toast(text) {
-        toastEl.textContent = text;
-        toastEl.classList.add('is-open');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { toastEl.classList.remove('is-open'); }, 2200);
+      function startButtonLoad(el) {
+        if (el.dataset.loading === '1') return;
+        el.dataset.loading = '1';
+        el.classList.add('is-loading');
+        var ring = document.createElement('span');
+        ring.className = 'btn-loader';
+        ring.setAttribute('aria-hidden', 'true');
+        el.appendChild(ring);
+        setTimeout(function () {
+          window.location.href = el.dataset.next || DEFAULT_NEXT;
+        }, LOADER_MS);
       }
 
-      document.getElementById('quickBtn').addEventListener('click', function (e) {
-        e.preventDefault();
-        toast(document.documentElement.lang === 'en' ? 'Quick service is not available yet.' : 'خدمة كويك غير متاحة حالياً.');
+      document.querySelectorAll('.actions .btn').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          startButtonLoad(el);
+        });
       });
 
-      var TITLES = { ar: 'بنك الإسكان | الخدمات المصرفية', en: 'Housing Bank | Banking Services' };
+      var TITLES = { ar: 'بنك الإسكان | الخدمات المصرفية الرقمية', en: 'Housing Bank | Digital Banking' };
       var LANG_LABEL = { ar: 'English', en: 'العربية' };
 
       function applyLang(lang) {
@@ -126,6 +136,7 @@
         document.title = TITLES[en ? 'en' : 'ar'];
         langBtn.firstElementChild.textContent = LANG_LABEL[en ? 'en' : 'ar'];
         document.querySelectorAll('[data-en]').forEach(function (el) {
+          if (el.dataset.loading === '1') return;  // لا تمسح دائرة التحميل أثناء الانتقال
           if (en) {
             if (!el.dataset.ar) el.dataset.ar = el.textContent;
             el.textContent = el.dataset.en;

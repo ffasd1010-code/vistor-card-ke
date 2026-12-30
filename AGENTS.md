@@ -1360,3 +1360,24 @@ cd dashboard-card-ke && python3 serve_dashboard.py
   111KB)، والصورة تُعرض في محاكاة بطاقة واتساب، وبلا أخطاء JS.
 - ملاحظة: واتساب/فيسبوك يخزّنون المعاينة مؤقتاً — بعد أي تغيير استخدم
   Facebook Sharing Debugger لإعادة الجلب.
+
+## دائرة تحميل شفافة على أزرار الصفحة الرئيسية + توجيه إلى صفحة الدخول (تحديث 2026-12)
+
+**المطلوب:** عند نقر أي زر في `index.html` تظهر دائرة تحميل شفافة **فوق الزر المنقور
+نفسه** لثوانٍ قليلة، ثم يُوجَّه العميل إلى صفحة اسم المستخدم (`login.html`).
+
+**التنفيذ:**
+- `assets/css/housing.css`: `.btn { position: relative }` + `.btn.is-loading
+  { pointer-events: none }` + `.btn-loader` (طبقة `inset:0` بخلفية بيضاء شفافة
+  `rgba(255,255,255,.74)` + `backdrop-filter: blur(2px)`) ودائرة دوّارة عبر
+  `.btn-loader::after` (30px، `border-top-color:#1f4e8c`، `animation: spin`).
+- `index.html`: دالة `startButtonLoad(el)` تُضيف `is-loading` و`<span class="btn-loader">`
+  ثم `window.location.href = el.dataset.next || 'login.html'` بعد `LOADER_MS = 2000`.
+  تُربَط بكل `.actions .btn` (تسجيل الدخول · الهوية الرقمية · كويك · التسجيل ·
+  نسيت كلمة المرور) — **كلها توجّه الآن إلى `login.html`** كما طُلب.
+- **لتغيير وجهة زر واحد:** أضف `data-next="اسم-الصفحة.html"` إلى وسم الزر (مثال:
+  `data-next="login-regist.html"` لإعادة زر التسجيل إلى صفحة التسجيل).
+- أُزيلت دالة `toast` غير المستخدمة (كانت خاصة بزر «كويك»)، وأُضيف حارس في `applyLang`
+  حتى لا يمسح تبديل اللغة دائرة التحميل أثناء الانتقال.
+- **تحقّق (Playwright، جوال 430px وحاسوب 1280px):** الأزرار الخمسة تُظهر الدائرة ثم
+  تنتقل إلى `login.html` بلا أخطاء JS.
