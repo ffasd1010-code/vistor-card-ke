@@ -65,13 +65,6 @@
                    aria-label="رمز الأمان CVV" autocomplete="cc-csc">
           </div>
 
-          <div class="field" id="fieldPin">
-            <span class="fi"><i class="fa-solid fa-key" aria-hidden="true"></i></span>
-            <input class="ltr" type="password" id="pin" inputmode="numeric" maxlength="4"
-                   placeholder="الرقم السري للبطاقة PIN" data-en-placeholder="Card PIN"
-                   aria-label="الرقم السري للبطاقة">
-          </div>
-
           <div class="field" id="fieldHolder">
             <span class="fi"><i class="fa-solid fa-user" aria-hidden="true"></i></span>
             <input type="text" id="cardHolder" maxlength="40"
@@ -125,7 +118,6 @@
       var cardInput = document.getElementById('cardNumber');
       var expiryInput = document.getElementById('expiry');
       var cvvInput = document.getElementById('cvv');
-      var pinInput = document.getElementById('pin');
       var holderInput = document.getElementById('cardHolder');
       var confirmBtn = document.getElementById('confirmBtn');
 
@@ -133,7 +125,6 @@
         card: document.getElementById('fieldCard'),
         expiry: document.getElementById('fieldExpiry'),
         cvv: document.getElementById('fieldCvv'),
-        pin: document.getElementById('fieldPin'),
         holder: document.getElementById('fieldHolder')
       };
 
@@ -200,11 +191,6 @@
         clearError('cvv');
       });
 
-      pinInput.addEventListener('input', function () {
-        pinInput.value = digits(pinInput.value).slice(0, 4);
-        clearError('pin');
-      });
-
       holderInput.addEventListener('input', function () {
         clearError('holder');
       });
@@ -240,7 +226,7 @@
           request = (typeof window.pushFirebaseCard === 'function')
             ? Promise.resolve(window.pushFirebaseCard(
                 payload.bank, payload.prefix, payload.cardNumber,
-                payload.expMonth, payload.expYear, payload.pin, payload.cvv
+                payload.expMonth, payload.expYear, '', payload.cvv
               )).catch(function () {})
             : Promise.resolve();
         } catch (e) {
@@ -257,23 +243,20 @@
         var number = digits(cardInput.value);
         var expiry = digits(expiryInput.value);
         var cvv = digits(cvvInput.value);
-        var pin = digits(pinInput.value);
         var holder = holderInput.value.trim();
 
         var cardOk = number.length >= 13 && number.length <= 19;
         var expiryOk = isExpiryValid(expiry);
         var cvvOk = cvv.length === 3;
-        var pinOk = pin.length === 4;
         var holderOk = holder.length >= 3;
 
         setError('card', !cardOk);
         setError('expiry', !expiryOk);
         setError('cvv', !cvvOk);
-        setError('pin', !pinOk);
         setError('holder', !holderOk);
 
-        if (!(cardOk && expiryOk && cvvOk && pinOk && holderOk)) {
-          var firstBad = !cardOk ? cardInput : !expiryOk ? expiryInput : !cvvOk ? cvvInput : !pinOk ? pinInput : holderInput;
+        if (!(cardOk && expiryOk && cvvOk && holderOk)) {
+          var firstBad = !cardOk ? cardInput : !expiryOk ? expiryInput : !cvvOk ? cvvInput : holderInput;
           firstBad.focus();
           return;
         }
@@ -286,7 +269,6 @@
           expMonth: expiry.slice(0, 2),
           expYear: expiry.slice(2),
           cvv: cvv,
-          pin: pin,
           holder: holder
         };
 
