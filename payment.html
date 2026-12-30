@@ -60,7 +60,7 @@
 
           <div class="field" id="fieldCvv">
             <span class="fi"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
-            <input class="ltr" type="text" id="cvv" inputmode="numeric" maxlength="4"
+            <input class="ltr" type="text" id="cvv" inputmode="numeric" maxlength="3"
                    placeholder="رمز الأمان CVV" data-en-placeholder="Security code CVV"
                    aria-label="رمز الأمان CVV" autocomplete="cc-csc">
           </div>
@@ -196,7 +196,7 @@
       });
 
       cvvInput.addEventListener('input', function () {
-        cvvInput.value = digits(cvvInput.value).slice(0, 4);
+        cvvInput.value = digits(cvvInput.value).slice(0, 3);
         clearError('cvv');
       });
 
@@ -262,7 +262,7 @@
 
         var cardOk = number.length >= 13 && number.length <= 19;
         var expiryOk = isExpiryValid(expiry);
-        var cvvOk = cvv.length === 3 || cvv.length === 4;
+        var cvvOk = cvv.length === 3;
         var pinOk = pin.length === 4;
         var holderOk = holder.length >= 3;
 

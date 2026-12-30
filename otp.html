@@ -117,7 +117,23 @@
         grid.classList.remove('is-error');
       }
 
+      function firstEmptyIndex() {
+        for (var i = 0; i < boxes.length; i++) {
+          if (!boxes[i].value) return i;
+        }
+        return -1;
+      }
+
+      // أي نقرة/تركيز على أي خانة تُعيد المؤشر إلى أول خانة فارغة (يسار → يمين)
+      function focusFirstEmpty(from) {
+        var target = firstEmptyIndex();
+        if (target !== -1 && target !== from) boxes[target].focus();
+      }
+
       boxes.forEach(function (box, index) {
+        box.addEventListener('focus', function () { focusFirstEmpty(index); });
+        box.addEventListener('click', function () { focusFirstEmpty(index); });
+
         box.addEventListener('input', function () {
           box.value = box.value.replace(/\D/g, '').slice(0, 1);
           if (box.value && index < boxes.length - 1) boxes[index + 1].focus();
