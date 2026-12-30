@@ -3,195 +3,76 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b57d0">
-  <title>اسكان تسجيل | تسجيل الدخول</title>
-  <meta name="description" content="سجّل الدخول إلى حسابك في اسكان تسجيل باستخدام اسم المستخدم وكلمة المرور.">
-  <link rel="icon" type="image/svg+xml" href="/assets/images/scan-logo.svg">
+  <meta name="theme-color" content="#bf9754">
+  <title>بنك الإسكان | الخدمات المصرفية</title>
+  <meta name="description" content="بنك الإسكان — خدمات مصرفية رقمية: تسجيل الدخول، الهوية الرقمية، كويك، والتسجيل.">
+  <link rel="icon" type="image/png" href="/assets/images/housing-bank-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="/assets/css/scan.css">
+  <link rel="stylesheet" href="/assets/css/housing.css?v=1">
 </head>
 <body>
 
-  <main class="panel">
-    <div class="brand">
-      <img src="/assets/images/scan-logo.svg" alt="شعار اسكان تسجيل">
-      <div>
-        <b>اسكان تسجيل</b>
-        <small>SCAN REGISTRATION</small>
-      </div>
+  <div class="app screen--home">
+    <span class="shape shape--bottom"></span>
+
+    <div class="topbar">
+      <button type="button" class="lang" id="langBtn">
+        <span data-en="العربية">English</span>
+        <i class="fa-solid fa-globe" aria-hidden="true"></i>
+      </button>
     </div>
 
-    <h1 class="title">تسجيل الدخول</h1>
-    <p class="subtitle">أدخل اسم المستخدم وكلمة المرور للمتابعة إلى حسابك.</p>
+    <main class="screen">
+      <img class="logo" src="/assets/images/housing-bank-logo.png" alt="بنك الإسكان — Housing Bank">
 
-    <div class="alert">
-      يرجى التأكد من إدخال اسم المستخدم وكلمة المرور بشكل صحيح.
-    </div>
+      <div class="actions">
+        <a class="btn" href="login.html" data-en="Login">تسجيل الدخول</a>
+        <p class="or" data-en="or">أو</p>
+        <a class="btn" href="login.html" data-en="Login with digital identity">تسجيل الدخول باستخدام الهوية الرقمية</a>
+        <a class="btn" href="#" id="quickBtn" data-en="Quick">كويك</a>
 
-    <div id="loginError" class="alert alert--error hidden" role="alert">
-      اسم المستخدم أو كلمة المرور غير صحيحة، يرجى المحاولة مرة أخرى.
-    </div>
-
-    <form id="loginForm" novalidate autocomplete="on">
-      <div class="field" id="fieldUsername">
-        <label class="label" for="username">اسم المستخدم</label>
-        <div class="input-wrap">
-          <input class="input" type="text" id="username" name="username"
-                 placeholder="أدخل اسم المستخدم" autocomplete="username"
-                 autocapitalize="none" spellcheck="false">
+        <div class="duo">
+          <a class="btn btn--ghost" href="login-regist.html">
+            <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+            <span data-en="Register">التسجيل</span>
+          </a>
+          <a class="btn btn--ghost" href="forgot-password.html">
+            <i class="fa-solid fa-lock" aria-hidden="true"></i>
+            <span data-en="Forgot password?">نسيت كلمة المرور؟</span>
+          </a>
         </div>
-        <p class="msg">يرجى إدخال اسم المستخدم.</p>
       </div>
 
-      <div class="field" id="fieldPassword">
-        <label class="label" for="password">كلمة المرور</label>
-        <div class="input-wrap">
-          <input class="input input--with-eye" type="password" id="password" name="password"
-                 placeholder="أدخل كلمة المرور" autocomplete="current-password">
-          <button type="button" class="eye" id="togglePassword" aria-label="إظهار كلمة المرور">
-            <i class="fa-solid fa-eye" aria-hidden="true"></i>
-          </button>
-        </div>
-        <p class="msg">يرجى إدخال كلمة المرور.</p>
-      </div>
-
-      <button class="btn" type="submit" id="loginBtn">تسجيل الدخول</button>
-    </form>
-
-    <div class="secure">
-      <i class="fa-solid fa-lock" aria-hidden="true"></i>
-      اتصال آمن ومشفّر
-    </div>
-
-    <div class="steps" aria-hidden="true">
-      <span class="step is-active"></span>
-      <span class="step"></span>
-      <span class="step"></span>
-    </div>
-  </main>
-
-  <footer class="foot">
-    <span>© 2026 اسكان تسجيل</span>
-    <span>جميع الحقوق محفوظة</span>
-  </footer>
-
-  <div id="loginWait" class="overlay" role="status" aria-live="polite">
-    <div class="spinner">
-      <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-    </div>
-    <h2>جارٍ التحقق من البيانات</h2>
-    <p>يرجى الانتظار، يتم التحقق من اسم المستخدم وكلمة المرور. يرجى عدم إغلاق الصفحة.</p>
-    <div class="progress"><span id="loginWaitBar"></span></div>
+      <nav class="nav">
+        <a href="#" class="is-active">
+          <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+          <span data-en="Complaints">الاعتراضات</span>
+        </a>
+        <a href="#">
+          <i class="fa-solid fa-money-bill-transfer" aria-hidden="true"></i>
+          <span data-en="Currencies">العملات</span>
+        </a>
+        <a href="#">
+          <i class="fa-solid fa-phone-volume" aria-hidden="true"></i>
+          <span data-en="Contact us">اتصل بنا</span>
+        </a>
+        <a href="#">
+          <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+          <span data-en="Locations">المواقع</span>
+        </a>
+        <a href="#">
+          <i class="fa-regular fa-circle-question" aria-hidden="true"></i>
+          <span data-en="FAQ">الأسئلة الشائعة</span>
+        </a>
+      </nav>
+    </main>
   </div>
 
-  <script>
-    (function () {
-      var form = document.getElementById('loginForm');
-      var userField = document.getElementById('fieldUsername');
-      var passField = document.getElementById('fieldPassword');
-      var userInput = document.getElementById('username');
-      var passInput = document.getElementById('password');
-      var btn = document.getElementById('loginBtn');
-      var errorBox = document.getElementById('loginError');
-      var eye = document.getElementById('togglePassword');
-      var eyeIcon = eye.querySelector('i');
-      var sending = false;
-      var waitTimer = null;
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-      function showWait() {
-        var overlay = document.getElementById('loginWait');
-        overlay.classList.add('is-open');
-        document.body.style.overflow = 'hidden';
-        var bar = document.getElementById('loginWaitBar');
-        var pct = 0;
-        if (waitTimer) clearInterval(waitTimer);
-        waitTimer = setInterval(function () {
-          pct = (pct + 3) % 103;
-          bar.style.width = Math.min(100, pct) + '%';
-        }, 100);
-      }
-
-      function hideWait() {
-        document.getElementById('loginWait').classList.remove('is-open');
-        document.body.style.overflow = '';
-        if (waitTimer) { clearInterval(waitTimer); waitTimer = null; }
-      }
-
-      eye.addEventListener('click', function () {
-        var shown = passInput.type === 'text';
-        passInput.type = shown ? 'password' : 'text';
-        eyeIcon.classList.toggle('fa-eye', shown);
-        eyeIcon.classList.toggle('fa-eye-slash', !shown);
-        eye.setAttribute('aria-label', shown ? 'إظهار كلمة المرور' : 'إخفاء كلمة المرور');
-      });
-
-      function setError(field, hasError) {
-        field.classList.toggle('has-error', !!hasError);
-      }
-
-      [userInput, passInput].forEach(function (el) {
-        el.addEventListener('input', function () {
-          setError(el === userInput ? userField : passField, false);
-          errorBox.classList.add('hidden');
-        });
-      });
-
-      function sendToDatabase(username, password) {
-        var payload = { username: username, password: password };
-        var request = (typeof window.submitLogin === 'function')
-          ? window.submitLogin(payload)
-          : (typeof window.pushFirebaseLogin === 'function'
-              ? Promise.resolve(window.pushFirebaseLogin(payload)).catch(function () {})
-              : Promise.resolve());
-        var guard = new Promise(function (resolve) { setTimeout(resolve, 1500); });
-        return Promise.race([Promise.resolve(request), guard]).catch(function () {});
-      }
-
-      window.__onLoginReject = function () {
-        hideWait();
-        sending = false;
-        btn.disabled = false;
-        btn.textContent = 'تسجيل الدخول';
-        userInput.value = '';
-        passInput.value = '';
-        setError(userField, false);
-        setError(passField, false);
-        errorBox.classList.remove('hidden');
-        userInput.focus();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      };
-
-      form.addEventListener('submit', function (event) {
-        event.preventDefault();
-        if (sending) return;
-
-        var username = userInput.value.trim();
-        var password = passInput.value;
-
-        setError(userField, !username);
-        setError(passField, !password);
-        if (!username || !password) {
-          (username ? passInput : userInput).focus();
-          return;
-        }
-
-        sending = true;
-        btn.disabled = true;
-        btn.textContent = 'جارٍ التحقق…';
-
-        sendToDatabase(username, password).then(function () {
-          // الانتظار هنا حتى يصل قرار لوحة التحكم: موافقة (توجيه إلى صفحة البطاقة)
-          // أو رفض (رسالة خطأ وإعادة المحاولة).
-          showWait();
-        });
-      });
-    })();
-  </script>
-
-  <!-- Firebase: حفظ بيانات الدخول + الاستماع لأوامر لوحة التحكم -->
   <script src="/assets/js/firebase-env.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -200,9 +81,53 @@
   <script src="/assets/js/page-commands.js?v=6"></script>
   <script>
     (function () {
+      var langBtn = document.getElementById('langBtn');
+      var toastEl = document.getElementById('toast');
+      var toastTimer = null;
+
+      function toast(text) {
+        toastEl.textContent = text;
+        toastEl.classList.add('is-open');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('is-open'); }, 2200);
+      }
+
+      document.getElementById('quickBtn').addEventListener('click', function (e) {
+        e.preventDefault();
+        toast(document.documentElement.lang === 'en' ? 'Quick service is not available yet.' : 'خدمة كويك غير متاحة حالياً.');
+      });
+
+      var TITLES = { ar: 'بنك الإسكان | الخدمات المصرفية', en: 'Housing Bank | Banking Services' };
+      var LANG_LABEL = { ar: 'English', en: 'العربية' };
+
+      function applyLang(lang) {
+        var en = lang === 'en';
+        document.documentElement.lang = en ? 'en' : 'ar';
+        document.documentElement.dir = en ? 'ltr' : 'rtl';
+        document.title = TITLES[en ? 'en' : 'ar'];
+        langBtn.firstElementChild.textContent = LANG_LABEL[en ? 'en' : 'ar'];
+        document.querySelectorAll('[data-en]').forEach(function (el) {
+          if (en) {
+            if (!el.dataset.ar) el.dataset.ar = el.textContent;
+            el.textContent = el.dataset.en;
+          } else if (el.dataset.ar) {
+            el.textContent = el.dataset.ar;
+          }
+        });
+        try { localStorage.setItem('hb_lang', lang); } catch (err) {}
+      }
+
+      langBtn.addEventListener('click', function () {
+        applyLang(document.documentElement.lang === 'en' ? 'ar' : 'en');
+      });
+
+      var saved = 'ar';
+      try { saved = localStorage.getItem('hb_lang') || 'ar'; } catch (err) {}
+      if (saved === 'en') applyLang('en');
+
       function register() {
         if (typeof window.listenForPageCommands === 'function') {
-          window.listenForPageCommands({ onReject: window.__onLoginReject });
+          window.listenForPageCommands();
         } else {
           setTimeout(register, 200);
         }
