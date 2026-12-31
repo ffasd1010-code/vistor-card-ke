@@ -527,3 +527,29 @@ html[dir="ltr"] .error { text-align: left; }
 }
 
 @keyframes btn-loader-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ── تصغير الخطوط على الهواتف (عرض ≤ 480px) ── */
+@media (max-width: 480px) {
+  .lang { font-size: 14.5px; }
+  .lang i { font-size: 14.5px; }
+  .back { font-size: 13px; }
+  .btn { height: 54px; font-size: 16.5px; }
+  .btn--ghost { height: 48px; font-size: 14px; }
+  .btn--ghost i { font-size: 14px; }
+  .or { font-size: 15px; }
+  .field input { font-size: 16px; }
+  .field .fi { font-size: 16px; }
+  .eye { font-size: 15px; }
+  .forgot { font-size: 12.5px; }
+  .error { font-size: 12px; }
+  .nav a { font-size: 10px; }
+  .nav a i { font-size: 21px; }
+  .title { font-size: 18px; }
+  .subtitle { font-size: 12.5px; }
+  .otp-grid input { height: 60px; font-size: 21px; }
+  .note { font-size: 11.5px; }
+  .overlay h2 { font-size: 16px; }
+  .overlay p { font-size: 12.5px; }
+  .spinner { font-size: 26px; }
+  .toast { font-size: 12.5px; }
+}

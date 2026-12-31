@@ -1409,3 +1409,29 @@ cd dashboard-card-ke && python3 serve_dashboard.py
 
 **تحقّق (Playwright):** 4 حقول فقط بلا PIN، بطاقة المعاينة ظاهرة، CVV يقبل 3 أرقام
 (و`1234` يُقصّ إلى `123`، و`12` يُظهر خطأ)، زر «تأكيد» يُظهر طبقة الانتظار، صفر أخطاء JS.
+
+## تصغير الخطوط على الهواتف (تحديث 2026-12)
+
+**المطلوب:** حجم الخط في الصفحات كان كبيراً على الجوالات — تصغيره ليتناسب مع الهاتف.
+
+**التنفيذ:**
+- `assets/css/housing.css` (index/login/otp/otp-new): كتلة `@media (max-width: 480px)`
+  في نهاية الملف — `.btn 19→16.5px` (ارتفاع 60→54)، `.btn--ghost 16→14px`،
+  `.field input 18→16px`، `.title 21→18px`، `.subtitle 14→12.5px`،
+  `.otp-grid input 26→21px` (ارتفاع 68→60)، `.nav a 11.5→10px`، `.lang 17→14.5px`،
+  `.forgot 14→12.5px`، `.error 13.5→12px`، `.note 13→11.5px`، `.overlay h2 19→16px`،
+  `.overlay p 14→12.5px`.
+- `assets/css/scan.css` (payment): كتلة مماثلة — `.title 22→19px`، `.label 13.5→12.5px`،
+  `.input 16px` (باقٍ — أقل من 16px يفعّل تكبير iOS التلقائي)، `.btn 17→15.5px`
+  (ارتفاع 56→52)، `.otp input 22→20px`، `.pcard-num 17.5→15px`، `.alert 12.5→12px`،
+  `.foot/.secure/.summary` أصغر بدرجة.
+- الصفحات المبنية على Tailwind CDN (`wait1.html`, `forgot-password.html`,
+  `login-regist.html`): كتلة `<style>` قبل `</head>` فيها
+  `@media (max-width: 480px) { html { font-size: 14px } }` — كل مقاسات Tailwind
+  بـ `rem` فتصغر كلها نسبياً (h1 30→26.25px، الأزرار 24→21px).
+- **مهم:** الحقول بقيت **16px** عن قصد (أصغر من ذلك يفعّل التكبير التلقائي في iOS
+  عند التركيز على الحقل).
+- رُفع `housing.css?v=5` في `index/login/otp/otp-new`، و`scan.css?v=2` في `payment.html`.
+
+**تحقّق (Playwright، عرض 390px و360px):** لا تجاوز أفقي في أي صفحة، صفر أخطاء JS،
+والصفحات تتسع في الشاشة الواحدة (صفحة الدفع كاملة بلا قص).

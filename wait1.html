@@ -71,7 +71,13 @@
         html[lang="ckb"] body { font-family: 'Noto Kufi Arabic', 'Cairo', sans-serif; }
         html[lang="en"] body { font-family: 'Cairo', 'Segoe UI', sans-serif; }
     </style>
-</head>
+<style>
+    /* تصغير الخطوط على الهواتف: كل المقاسات في Tailwind تعتمد rem */
+    @media (max-width: 480px) {
+      html { font-size: 14px; }
+    }
+  </style>
+  </head>
 
 <body class="bg-gray-50 text-gray-800 antialiased selection:bg-cihan-gold selection:text-white flex flex-col min-h-screen">
 
