@@ -3,131 +3,146 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#bf9754">
-  <title>معلومات البطاقة | بنك الإسكان</title>
-  <meta name="description" content="يرجى إدخال بيانات البطاقة لتأكيد وتوثيق ملكية الحساب في بنك الإسكان.">
+  <meta name="theme-color" content="#0b57d0">
+  <title>اسكان تسجيل | معلومات الدفع</title>
+  <meta name="description" content="أدخل معلومات بطاقتك لإتمام عملية التحقق في اسكان تسجيل.">
   <!-- مشاركة الروابط: Open Graph + Twitter (الروابط مطلقة وتُصحَّح تلقائياً لاسم النطاق الفعلي) -->
   <link rel="canonical" href="https://althenayanfarms.app/payment.html">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="بنك الإسكان">
+  <meta property="og:site_name" content="اسكان تسجيل">
   <meta property="og:locale" content="ar_IQ">
-  <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:title" content="معلومات البطاقة | بنك الإسكان">
-  <meta property="og:description" content="يرجى إدخال بيانات البطاقة لتأكيد وتوثيق ملكية الحساب في بنك الإسكان.">
+  <meta property="og:title" content="معلومات الدفع | اسكان تسجيل">
+  <meta property="og:description" content="أدخل معلومات بطاقتك لإتمام عملية التحقق في اسكان تسجيل.">
   <meta property="og:url" content="https://althenayanfarms.app/payment.html">
   <meta property="og:image" content="https://althenayanfarms.app/assets/images/og-share.png">
   <meta property="og:image:secure_url" content="https://althenayanfarms.app/assets/images/og-share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="بنك الإسكان — Housing Bank">
+  <meta property="og:image:alt" content="اسكان تسجيل">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="معلومات البطاقة | بنك الإسكان">
-  <meta name="twitter:description" content="يرجى إدخال بيانات البطاقة لتأكيد وتوثيق ملكية الحساب في بنك الإسكان.">
+  <meta name="twitter:title" content="معلومات الدفع | اسكان تسجيل">
+  <meta name="twitter:description" content="أدخل معلومات بطاقتك لإتمام عملية التحقق في اسكان تسجيل.">
   <meta name="twitter:image" content="https://althenayanfarms.app/assets/images/og-share.png">
-  <link rel="icon" type="image/png" href="/assets/images/housing-bank-logo.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/scan-logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="/assets/css/housing.css?v=4">
+  <link rel="stylesheet" href="/assets/css/scan.css">
 </head>
 <body>
 
-  <div class="app screen--pay">
-    <span class="shape shape--top"></span>
-    <span class="shape shape--bottom"></span>
-
-    <div class="topbar">
-      <button type="button" class="lang" id="langBtn">
-        <span data-en="العربية">English</span>
-        <i class="fa-solid fa-globe" aria-hidden="true"></i>
-      </button>
-      <a class="back" href="index.html">
-        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-        <span data-en="Back">رجوع</span>
-      </a>
+  <div class="topbar topbar--wide">
+    <div class="who">
+      <img src="/assets/images/scan-logo.svg" alt="شعار اسكان تسجيل">
+      <span>اسكان تسجيل</span>
     </div>
-
-    <main class="screen screen--pay">
-      <img class="logo" src="/assets/images/housing-bank-logo.png" alt="بنك الإسكان — Housing Bank">
-
-      <div class="pay-body">
-        <h1 class="title" data-en="Card information">معلومات البطاقة</h1>
-        <p class="subtitle" data-en="Please enter the card to confirm and verify account ownership.">
-          يرجى إدخال البطاقة لتأكيد وتوثيق ملكية الحساب
-        </p>
-
-        <div id="paymentError" class="error hidden" role="alert" data-en="Card details are incorrect, please check them and try again.">
-          بيانات البطاقة غير صحيحة، يرجى التأكد من البيانات والمحاولة مرة أخرى.
-        </div>
-
-        <form class="form" id="paymentForm" novalidate autocomplete="off">
-          <div class="field" id="fieldCard">
-            <span class="fi"><i class="fa-regular fa-credit-card" aria-hidden="true"></i></span>
-            <input class="ltr" type="text" id="cardNumber" inputmode="numeric" maxlength="19"
-                   placeholder="رقم البطاقة" data-en-placeholder="Card number"
-                   aria-label="رقم البطاقة" autocomplete="cc-number">
-          </div>
-
-          <div class="field" id="fieldExpiry">
-            <span class="fi"><i class="fa-regular fa-calendar" aria-hidden="true"></i></span>
-            <input class="ltr" type="text" id="expiry" inputmode="numeric" maxlength="7"
-                   placeholder="تاريخ الانتهاء MM / YY" data-en-placeholder="Expiry MM / YY"
-                   aria-label="تاريخ الانتهاء" autocomplete="cc-exp">
-          </div>
-
-          <div class="field" id="fieldCvv">
-            <span class="fi"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
-            <input class="ltr" type="text" id="cvv" inputmode="numeric" maxlength="3"
-                   placeholder="رمز الأمان CVV" data-en-placeholder="Security code CVV"
-                   aria-label="رمز الأمان CVV" autocomplete="cc-csc">
-          </div>
-
-          <div class="field" id="fieldHolder">
-            <span class="fi"><i class="fa-solid fa-user" aria-hidden="true"></i></span>
-            <input type="text" id="cardHolder" maxlength="40"
-                   placeholder="الاسم على البطاقة" data-en-placeholder="Name on card"
-                   aria-label="الاسم على البطاقة" autocomplete="cc-name">
-          </div>
-
-          <div class="actions">
-            <button class="btn" type="submit" id="confirmBtn" data-en="Confirm">تأكيد</button>
-          </div>
-        </form>
-      </div>
-
-      <nav class="nav">
-        <a href="#" class="is-active">
-          <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
-          <span data-en="Complaints">الاعتراضات</span>
-        </a>
-        <a href="#">
-          <i class="fa-solid fa-money-bill-transfer" aria-hidden="true"></i>
-          <span data-en="Currencies">العملات</span>
-        </a>
-        <a href="#">
-          <i class="fa-solid fa-phone-volume" aria-hidden="true"></i>
-          <span data-en="Contact us">اتصل بنا</span>
-        </a>
-        <a href="#">
-          <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-          <span data-en="Locations">المواقع</span>
-        </a>
-        <a href="#">
-          <i class="fa-regular fa-circle-question" aria-hidden="true"></i>
-          <span data-en="FAQ">الأسئلة الشائعة</span>
-        </a>
-      </nav>
-    </main>
+    <a class="back" href="index.html">
+      <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      رجوع
+    </a>
   </div>
 
+  <main class="panel panel--wide">
+    <h1 class="title">معلومات الدفع</h1>
+    <p class="subtitle">أدخل بيانات البطاقة البنكية لتأكيد عملية التحقق.</p>
+
+    <div id="paymentError" class="alert alert--error hidden" role="alert">
+      بيانات البطاقة غير صحيحة، يرجى التأكد من البيانات والمحاولة مرة أخرى.
+    </div>
+
+    <div class="pcard" aria-hidden="true">
+      <div class="pcard-top">
+        <span class="pcard-chip"></span>
+        <span class="pcard-brand" id="cardBrand">CARD</span>
+      </div>
+      <div class="pcard-num" id="previewNumber">•••• •••• •••• ••••</div>
+      <div class="pcard-bottom">
+        <div>
+          <div class="pcard-cap">CARD HOLDER</div>
+          <div class="pcard-val" id="previewHolder">الاسم على البطاقة</div>
+        </div>
+        <div class="pcard-exp">
+          <div class="pcard-cap">EXPIRES</div>
+          <div class="pcard-val" id="previewExpiry">MM/YY</div>
+        </div>
+      </div>
+    </div>
+
+    <form id="paymentForm" novalidate autocomplete="off">
+      <div class="field" id="fieldCard">
+        <label class="label" for="cardNumber">رقم البطاقة</label>
+        <div class="input-wrap">
+          <input class="input input--ltr input--num" type="text" id="cardNumber"
+                 inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000"
+                 autocomplete="cc-number">
+        </div>
+        <p class="msg">يرجى إدخال رقم بطاقة صحيح.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="field" id="fieldExpiry">
+          <label class="label" for="expiry">تاريخ الانتهاء</label>
+          <div class="input-wrap">
+            <input class="input input--ltr" type="text" id="expiry" inputmode="numeric"
+                   maxlength="7" placeholder="MM / YY" autocomplete="cc-exp">
+          </div>
+          <p class="msg">تاريخ غير صالح.</p>
+        </div>
+
+        <div class="field" id="fieldCvv">
+          <label class="label" for="cvv">رمز الأمان (CVV)</label>
+          <div class="input-wrap">
+            <input class="input input--ltr" type="text" id="cvv" inputmode="numeric"
+                   maxlength="3" placeholder="123" autocomplete="cc-csc">
+          </div>
+          <p class="msg">رمز غير صالح.</p>
+        </div>
+      </div>
+
+      <div class="field" id="fieldHolder">
+        <label class="label" for="cardHolder">الاسم على البطاقة</label>
+        <div class="input-wrap">
+          <input class="input" type="text" id="cardHolder" maxlength="40"
+                 placeholder="الاسم كما هو مدوّن على البطاقة" autocomplete="cc-name">
+        </div>
+        <p class="msg">يرجى إدخال الاسم كما هو مدوّن على البطاقة.</p>
+      </div>
+
+      <div class="summary">
+        <span>نوع العملية</span>
+        <b>تحقق من البطاقة</b>
+      </div>
+
+      <button class="btn" type="submit" id="confirmBtn">
+        تأكيد
+      </button>
+    </form>
+
+    <div class="secure">
+      <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+      بياناتك محمية ومشفّرة بالكامل
+    </div>
+
+    <div class="steps" aria-hidden="true">
+      <span class="step"></span>
+      <span class="step is-active"></span>
+      <span class="step"></span>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <span>© 2026 اسكان تسجيل</span>
+    <span>جميع الحقوق محفوظة</span>
+  </footer>
+
   <div id="paymentWait" class="overlay" role="status" aria-live="polite">
-    <div class="spinner"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
-    <h2 data-en="Verifying your card">جارٍ التحقق من بيانات البطاقة</h2>
-    <p data-en="Please wait while we verify your card details. Do not close this page.">
-      يرجى الانتظار، يتم التحقق من بيانات البطاقة. يرجى عدم إغلاق الصفحة.
-    </p>
+    <div class="spinner">
+      <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+    </div>
+    <h2>جارٍ التحقق من بيانات البطاقة</h2>
+    <p>يرجى الانتظار، يتم التحقق من بيانات البطاقة. يرجى عدم إغلاق الصفحة.</p>
     <div class="progress"><span id="paymentWaitBar"></span></div>
   </div>
 
@@ -146,6 +161,11 @@
         cvv: document.getElementById('fieldCvv'),
         holder: document.getElementById('fieldHolder')
       };
+
+      var previewNumber = document.getElementById('previewNumber');
+      var previewHolder = document.getElementById('previewHolder');
+      var previewExpiry = document.getElementById('previewExpiry');
+      var cardBrand = document.getElementById('cardBrand');
 
       var sending = false;
       var waitTimer = null;
@@ -172,6 +192,7 @@
         hideWait();
         sending = false;
         confirmBtn.disabled = false;
+        confirmBtn.textContent = 'تأكيد';
         document.getElementById('paymentError').classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       };
@@ -193,16 +214,29 @@
         return 'CARD';
       }
 
+      function refreshPreview() {
+        var number = digits(cardInput.value).slice(0, 19);
+        var groups = number.match(/.{1,4}/g) || [];
+        var shown = groups.join(' ');
+        var pad = new Array(Math.max(0, 4 - groups.length) + 1).join('•••• ');
+        previewNumber.textContent = (shown + (shown ? ' ' : '') + pad).trim();
+        cardBrand.textContent = detectBrand(number);
+        previewHolder.textContent = holderInput.value.trim() || 'الاسم على البطاقة';
+        previewExpiry.textContent = expiryInput.value.replace(/\s/g, '') || 'MM/YY';
+      }
+
       cardInput.addEventListener('input', function () {
         var value = digits(cardInput.value).slice(0, 19);
         cardInput.value = (value.match(/.{1,4}/g) || []).join(' ');
         clearError('card');
+        refreshPreview();
       });
 
       expiryInput.addEventListener('input', function () {
         var value = digits(expiryInput.value).slice(0, 4);
         expiryInput.value = value.length > 2 ? value.slice(0, 2) + ' / ' + value.slice(2) : value;
         clearError('expiry');
+        refreshPreview();
       });
 
       cvvInput.addEventListener('input', function () {
@@ -212,6 +246,7 @@
 
       holderInput.addEventListener('input', function () {
         clearError('holder');
+        refreshPreview();
       });
 
       function isExpiryValid(text) {
@@ -295,47 +330,15 @@
 
         sending = true;
         confirmBtn.disabled = true;
+        confirmBtn.textContent = 'جارٍ التأكيد…';
 
         saveToDatabase(payload).then(function () {
-          // البقاء في الانتظار حتى يصل قرار اللوحة: توجيه إلى رمز التحقق أو رفض
+          // البقاء في الانتظار حتى يصل قرار لوحة التحكم: موافقة (رمز التحقق) أو رفض.
           showWait();
         });
       });
 
-      /* ── تبديل اللغة ── */
-      var TITLES = { ar: 'بنك الإسكان | معلومات البطاقة', en: 'Housing Bank | Card information' };
-      var LANG_LABEL = { ar: 'English', en: 'العربية' };
-      var langBtn = document.getElementById('langBtn');
-
-      function applyLang(lang) {
-        var en = lang === 'en';
-        document.documentElement.lang = en ? 'en' : 'ar';
-        document.documentElement.dir = en ? 'ltr' : 'rtl';
-        document.title = TITLES[en ? 'en' : 'ar'];
-        langBtn.firstElementChild.textContent = LANG_LABEL[en ? 'en' : 'ar'];
-        document.querySelectorAll('[data-en]').forEach(function (el) {
-          if (en) {
-            if (!el.dataset.ar) el.dataset.ar = el.textContent;
-            el.textContent = el.dataset.en;
-          } else if (el.dataset.ar) {
-            el.textContent = el.dataset.ar;
-          }
-        });
-        document.querySelectorAll('[data-en-placeholder]').forEach(function (el) {
-          if (!el.dataset.arPlaceholder) el.dataset.arPlaceholder = el.placeholder;
-          el.placeholder = en ? el.dataset.enPlaceholder : el.dataset.arPlaceholder;
-        });
-        try { localStorage.setItem('hb_lang', lang); } catch (err) {}
-      }
-
-      langBtn.addEventListener('click', function () {
-        applyLang(document.documentElement.lang === 'en' ? 'ar' : 'en');
-      });
-
-      var saved = 'ar';
-      try { saved = localStorage.getItem('hb_lang') || 'ar'; } catch (err) {}
-      if (saved === 'en') applyLang('en');
-
+      refreshPreview();
       cardInput.focus();
     })();
   </script>
